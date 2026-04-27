@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Todo</title>
+</head>
+<body>
+<h1>Add Todo</h1>
+<form th:action="@{/todos/add}" th:object="${todoDTO}" method="post">
+    <label>Content:</label>
+    <input type="text" th:field="*{content}">
+    <p th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+
+    <label>Due Date:</label>
+    <input type="date" th:field="*{dueDate}">
+    <p th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></p>
+
+    <label>Status:</label>
+    <input type="text" th:field="*{status}">
+
+    <label>Priority:</label>
+    <input type="text" th:field="*{priority}">
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>

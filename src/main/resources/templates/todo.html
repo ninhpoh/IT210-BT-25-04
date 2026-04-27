@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <button>
+        <a th:href="@{/todos/add}">Them Moi</a>
+    </button>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Content</th>
+            <th>DueDate</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="todo,loop : ${todos}" >
+            <td th:text="${loop.count}"></td>
+            <td th:text="${todo.content}"></td>
+            <td th:text="${todo.dueDate}"></td>
+            <td th:text="${todo.priority}"></td>
+            <td th:text="${todo.status}"></td>
+            <td>
+
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
