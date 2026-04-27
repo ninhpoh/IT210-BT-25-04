@@ -25,7 +25,11 @@
             <td th:text="${todo.priority}"></td>
             <td th:text="${todo.status}"></td>
             <td>
-
+                <button><a th:href="@{/todos/edit/{id}(id=${todo.id})}">Edit</a></button>
+                <button>
+                    <a th:href="@{/todos/delete/{id}(id=${todo.id})}"
+                       onclick="return confirm('Bạn có chắc muốn xóa?')">Delete</a>
+                </button>
             </td>
         </tr>
     </table>
